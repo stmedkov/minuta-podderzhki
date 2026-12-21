@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Moment of Support</title>
+<style>
+  /* ─── Palette ─────────────────────────────────────────────── */
+  :root {
+    --bg: #f4efe6;
+    --card: #ffffff;
+    --card-border: #e8e2d6;
+    --accent: #7ba7a0;
+    --accent-hover: #6b908a;
+    --accent-dark: #5d7d6f;
+    --support-bg: #f0f7f4;
+    --support-border: #c9e0d6;
+    --text: #3d4852;
+    --text-title: #4a6572;
+    --text-soft: #8a96a3;
+    --shadow: 0 10px 30px rgba(61, 72, 82, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.5;
+  }
+
+  .app { width: 100%; max-width: 680px; }
+
+  /* ─── Screens ─────────────────────────────────────────────── */
+  .screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Welcome ─────────────────────────────────────────────── */
+  .welcome { text-align: center; padding: 40px 20px; }
+  .welcome .emoji {
+    font-size: 72px; line-height: 1; margin-bottom: 12px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .welcome h1 {
+    font-size: 32px; color: var(--text-title);
+    margin-bottom: 8px; font-weight: 700;
+  }
+  .welcome .subtitle {
+    font-size: 15px; color: var(--text-soft); margin-bottom: 32px;
+  }
+
+  /* ─── Cards ───────────────────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    text-align: left;
+  }
+  .card + .card { margin-top: 16px; }
+
+  .card .label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+
+  .card .question {
+    font-size: 19px; color: var(--text);
+    line-height: 1.5; font-weight: 500;
+  }
+
+  .card.support {
+    background: var(--support-bg);
+    border-color: var(--support-border);
+    animation: slideUp 0.45s ease;
+  }
+  .card.support .label { color: var(--accent-dark); }
+  .card.support .text {
+    font-size: 17px; color: var(--text); line-height: 1.55;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Progress ────────────────────────────────────────────── */
+  .progress-wrap {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .progress-bar {
+    flex: 1; height: 6px; background: #e8e2d6;
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .progress-count {
+    font-size: 13px; color: var(--text-soft);
+    font-weight: 600; white-space: nowrap;
+  }
+
+  /* ─── Buttons ─────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; font-size: 15px; font-weight: 600;
+    border: none; border-radius: 12px; cursor: pointer;
+    transition: all 0.2s ease; font-family: inherit;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 6px 18px rgba(123, 167, 160, 0.35);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 8px 22px rgba(123, 167, 160, 0.45);
+  }
+
+  .btn-soft {
+    background: var(--card); color: var(--text-title);
+    border: 1px solid var(--card-border);
+  }
+  .btn-soft:hover { background: #faf8f4; }
+
+  .actions {
+    display: flex; justify-content: flex-end;
+    margin-top: 20px; gap: 10px;
+  }
+
+  /* ─── Final ───────────────────────────────────────────────── */
+  .final { text-align: center; padding: 40px 20px; }
+  .final .emoji { font-size: 72px; margin-bottom: 12px; }
+  .final h2 {
+    font-size: 28px; color: var(--text-title); margin-bottom: 8px;
+  }
+  .final .subtitle {
+    font-size: 15px; color: var(--text-soft); margin-bottom: 24px;
+  }
+  .final .helpline {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 24px;
+    text-align: center; margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .final .helpline-title {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-title); margin-bottom: 12px;
+  }
+  .final .helpline-num {
+    font-size: 20px; font-weight: 700;
+    color: var(--accent-dark); margin: 6px 0;
+  }
+  .final .helpline-desc {
+    font-size: 13px; color: var(--text-soft);
+  }
+
+  /* ─── Mobile ──────────────────────────────────────────────── */
+  @media (max-width: 480px) {
+    .welcome h1 { font-size: 26px; }
+    .card { padding: 22px; }
+    .card .question { font-size: 17px; }
+    .card.support .text { font-size: 15px; }
+    .actions { flex-direction: column; }
+    .btn { justify-content: center; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ─── Welcome ───────────────────────────────────────────── -->
+  <section class="screen active" id="welcome">
+    <div class="welcome">
+      <div class="emoji">🌿</div>
+      <h1>A Moment of Support</h1>
+      <p class="subtitle">15 gentle questions to help you remember the good things</p>
+
+      <div class="card">
+        <div class="label">Important</div>
+        <p style="font-size:15px; color:#5a6c7d;">
+          This is not a substitute for professional help.<br>
+          If you are in crisis, please reach out right now:<br>
+          <strong>US &amp; Canada: call or text 988</strong><br>
+          <strong>UK &amp; Ireland: call 116 123 (Samaritans)</strong><br>
+          <strong>International: findahelpline.com</strong>
+        </p>
+      </div>
+
+      <div class="actions" style="justify-content:center; margin-top:24px;">
+        <button class="btn btn-primary" onclick="start()">
+          Begin <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Question screen ───────────────────────────────────── -->
+  <section class="screen" id="question-screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-count" id="progress-count">1 / 15</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Question</div>
+      <p class="question" id="question-text"></p>
+    </div>
+
+    <div class="card support" id="support-card" style="display:none;">
+      <div class="label">💚 Support</div>
+      <p class="text" id="support-text"></p>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="btn btn-primary" id="main-btn" onclick="handleAction()"></button>
+    </div>
+  </section>
+
+  <!-- ─── Final screen ──────────────────────────────────────── -->
+  <section class="screen" id="final">
+    <div class="final">
+      <div class="emoji">✨</div>
+      <h2>You made it through</h2>
+      <p class="subtitle">Remember: you are not alone. You matter.</p>
+
+      <div class="helpline">
+        <div class="helpline-title">If you need help right now</div>
+
+        <div class="helpline-num">988</div>
+        <div class="helpline-desc">US &amp; Canada — call or text (24/7)</div>
+
+        <div class="helpline-num" style="margin-top:14px;">116 123</div>
+        <div class="helpline-desc">UK &amp; Ireland — Samaritans (24/7)</div>
+
+        <div class="helpline-num" style="margin-top:14px;">findahelpline.com</div>
+        <div class="helpline-desc">International directory of crisis lines</div>
+
+        <div class="helpline-num" style="margin-top:14px;">911 / 112</div>
+        <div class="helpline-desc">Local emergency services</div>
+      </div>
+
+      <button class="btn btn-soft" onclick="restart()">Go through again</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // ─── Data ────────────────────────────────────────────────────
+  const QUESTIONS = [
+    "Think of a moment when you felt truly happy. Where were you? Who was with you?",
+    "What is one thing you like about yourself? Name at least one.",
+    "What is a small comfort available to you right now—a warm cup of tea, a favorite song, a soft blanket?",
+    "Who could you call or text right now to feel a little less alone?",
+    "What would you say to a friend who was going through the exact same thing?",
+    "What is your brightest memory from the past year?",
+    "What made you smile today or yesterday, even for a second?",
+    "Is there someone who would miss you? Who are they?",
+    "What dreams or goals have you had? Is there any part of them you still care about?",
+    "What helps you feel calm when things get heavy? Music, a walk, breathing?",
+    "Think of a difficult time you got through before. What helped you make it through?",
+    "What feels beautiful or interesting to you in this world?",
+    "If you could gently change one thing in your life right now, what would it be?",
+    "What do you enjoy doing when nobody is rushing you?",
+    "Imagine it is five years from now. How do you hope you feel? What has changed?"
+  ];
+
+  const RECOMMENDATIONS = [
+    "Take a slow breath in, and a longer breath out. Right here, right now, you are safe.",
+    "Reach out to a crisis line—you deserve to be heard without judgment. US/Canada: 988. UK/Ireland: 116 123. International: findahelpline.com.",
+    "Write down three small things in this world that you appreciate.",
+    "Remember that you have survived hard days before—and you found your way through them.",
+    "Let yourself cry if you need to. Tears are a release, not a failure.",
+    "Step outside for ten minutes if you can. Look at the sky, feel the fresh air.",
+    "Reach out to someone you trust. You don't have to explain everything—just being together can help.",
+    "Remind yourself: this feeling is temporary. It will not stay this way forever.",
+    "You are not alone, and your presence matters. Your feelings are valid.",
+    "Talking to a therapist or counselor is a sign of strength, not weakness.",
+    "Do something kind for your body: a warm shower, a glass of water, a comfortable place to rest.",
+    "Write a short, compassionate note to your future self.",
+    "Hold onto your hopes and dreams, even the small ones. They are worth exploring.",
+    "Spend a moment with a pet if you have one, or notice something in nature.",
+    "Allow yourself to accept help. You deserve support."
+  ];
+
+  // ─── State ───────────────────────────────────────────────────
+  let index = 0;
+  let revealed = false;
+
+  // ─── DOM ─────────────────────────────────────────────────────
+  const screens = {
+    welcome: document.getElementById("welcome"),
+    question: document.getElementById("question-screen"),
+    final: document.getElementById("final"),
+  };
+  const progressFill = document.getElementById("progress-fill");
+  const progressCount = document.getElementById("progress-count");
+  const questionText = document.getElementById("question-text");
+  const supportCard = document.getElementById("support-card");
+  const supportText = document.getElementById("support-text");
+  const mainBtn = document.getElementById("main-btn");
+
+  // ─── Logic ───────────────────────────────────────────────────
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function start() {
+    index = 0;
+    revealed = false;
+    showScreen("question");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    revealed = false;
+
+    const total = QUESTIONS.length;
+    progressFill.style.width = `${((index + 1) / total) * 100}%`;
+    progressCount.textContent = `${index + 1} / ${total}`;
+
+    questionText.textContent = QUESTIONS[index];
+
+    supportCard.style.display = "none";
+    supportText.textContent = "";
+
+    mainBtn.innerHTML = 'I’ve reflected <span>✓</span>';
+    mainBtn.onclick = revealSupport;
+  }
+
+  function revealSupport() {
+    if (revealed) return;
+    revealed = true;
+
+    supportText.textContent = RECOMMENDATIONS[index];
+    supportCard.style.display = "block";
+
+    supportCard.style.animation = "none";
+    void supportCard.offsetWidth;
+    supportCard.style.animation = "";
+
+    if (index < QUESTIONS.length - 1) {
+      mainBtn.innerHTML = 'Next <span>→</span>';
+      mainBtn.onclick = nextQuestion;
+    } else {
+      mainBtn.innerHTML = 'Finish <span>✓</span>';
+      mainBtn.onclick = finish;
+    }
+
+    setTimeout(() => {
+      supportCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 100);
+  }
+
+  function nextQuestion() {
+    index += 1;
+    renderQuestion();
+  }
+
+  function finish() {
+    showScreen("final");
+  }
+
+  function restart() {
+    index = 0;
+    revealed = false;
+    showScreen("welcome");
+  }
+
+  // ─── Keyboard ────────────────────────────────────────────────
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      if (screens.question.classList.contains("active")) {
+        e.preventDefault();
+        mainBtn.click();
+      } else if (screens.welcome.classList.contains("active")) {
+        e.preventDefault();
+        start();
+      } else if (screens.final.classList.contains("active")) {
+        e.preventDefault();
+        restart();
+      }
+    }
+  });
+</script>
+</body>
+</html>
