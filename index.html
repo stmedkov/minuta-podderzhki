@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Минута поддержки</title>
+<style>
+  /* ─── Палитра ─────────────────────────────────────────────── */
+  :root {
+    --bg: #f4efe6;
+    --card: #ffffff;
+    --card-border: #e8e2d6;
+    --accent: #7ba7a0;
+    --accent-hover: #6b908a;
+    --accent-dark: #5d7d6f;
+    --support-bg: #f0f7f4;
+    --support-border: #c9e0d6;
+    --text: #3d4852;
+    --text-title: #4a6572;
+    --text-soft: #8a96a3;
+    --shadow: 0 10px 30px rgba(61, 72, 82, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.5;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  /* ─── Экраны ──────────────────────────────────────────────── */
+  .screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Приветствие ─────────────────────────────────────────── */
+  .welcome {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .welcome .emoji {
+    font-size: 72px;
+    line-height: 1;
+    margin-bottom: 12px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .welcome h1 {
+    font-size: 32px;
+    color: var(--text-title);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .welcome .subtitle {
+    font-size: 15px;
+    color: var(--text-soft);
+    margin-bottom: 32px;
+  }
+
+  /* ─── Карточки ────────────────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    text-align: left;
+  }
+  .card + .card { margin-top: 16px; }
+
+  .card .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .card .question {
+    font-size: 19px;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .card.support {
+    background: var(--support-bg);
+    border-color: var(--support-border);
+    animation: slideUp 0.45s ease;
+  }
+  .card.support .label { color: var(--accent-dark); }
+  .card.support .text {
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Прогресс ────────────────────────────────────────────── */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e8e2d6;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .progress-count {
+    font-size: 13px;
+    color: var(--text-soft);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ─── Кнопки ──────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(123, 167, 160, 0.35);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 8px 22px rgba(123, 167, 160, 0.45);
+  }
+
+  .btn-soft {
+    background: var(--card);
+    color: var(--text-title);
+    border: 1px solid var(--card-border);
+  }
+  .btn-soft:hover { background: #faf8f4; }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  /* ─── Финальный экран ─────────────────────────────────────── */
+  .final {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .final .emoji { font-size: 72px; margin-bottom: 12px; }
+  .final h2 {
+    font-size: 28px;
+    color: var(--text-title);
+    margin-bottom: 8px;
+  }
+  .final .subtitle {
+    font-size: 15px;
+    color: var(--text-soft);
+    margin-bottom: 24px;
+  }
+  .final .helpline {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .final .helpline-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-title);
+    margin-bottom: 12px;
+  }
+  .final .helpline-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin: 6px 0;
+  }
+  .final .helpline-desc {
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  /* ─── Дыхательная анимация ────────────────────────────────── */
+  .breath {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 8px;
+  }
+  .breath-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0%, var(--accent-dark) 100%);
+    opacity: 0.85;
+    animation: breathe 6s ease-in-out infinite;
+  }
+  .breath-hint {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1);    opacity: 0.75; }
+    50%      { transform: scale(1.4);  opacity: 1;    }
+  }
+
+  /* ─── Мобильная адаптация ─────────────────────────────────── */
+  @media (max-width: 480px) {
+    .welcome h1 { font-size: 26px; }
+    .card { padding: 22px; }
+    .card .question { font-size: 17px; }
+    .card.support .text { font-size: 15px; }
+    .actions { flex-direction: column; }
+    .btn { justify-content: center; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ─── Экран приветствия ──────────────────────────────────── -->
+  <section class="screen active" id="welcome">
+    <div class="welcome">
+      <div class="emoji">🌿</div>
+      <h1>Минута поддержки</h1>
+      <p class="subtitle">15 коротких вопросов, чтобы вспомнить хорошее</p>
+
+      <div class="card">
+        <div class="label">Важно</div>
+        <p style="font-size:15px; color:#5a6c7d;">
+          Это не замена профессиональной помощи.<br>
+          Если тебе тяжело — позвони на телефон доверия:<br>
+          <strong>8-800-2000-122</strong> (Россия, круглосуточно) или <strong>112</strong>
+        </p>
+      </div>
+
+      <div class="actions" style="justify-content:center; margin-top:24px;">
+        <button class="btn btn-primary" onclick="start()">
+          Начать <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Экран вопроса ──────────────────────────────────────── -->
+  <section class="screen" id="question-screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-count" id="progress-count">1 / 15</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Вопрос</div>
+      <p class="question" id="question-text"></p>
+    </div>
+
+    <div class="card support" id="support-card" style="display:none;">
+      <div class="label">💚 Поддержка</div>
+      <p class="text" id="support-text"></p>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="btn btn-primary" id="main-btn" onclick="handleAction()"></button>
+    </div>
+  </section>
+
+  <!-- ─── Финальный экран ────────────────────────────────────── -->
+  <section class="screen" id="final">
+    <div class="final">
+      <div class="emoji">✨</div>
+      <h2>Ты справился(ась)</h2>
+      <p class="subtitle">Помни: ты не один(а). Ты важен(на) для этого мира.</p>
+
+      <div class="helpline">
+        <div class="helpline-title">Если помощь нужна прямо сейчас</div>
+        <div class="helpline-num">8-800-2000-122</div>
+        <div class="helpline-desc">телефон доверия (Россия, круглосуточно)</div>
+        <div class="helpline-num" style="margin-top:14px;">112</div>
+        <div class="helpline-desc">экстренные службы</div>
+      </div>
+
+      <button class="btn btn-soft" onclick="restart()">Пройти ещё раз</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // ─── Данные ──────────────────────────────────────────────────
+  const QUESTIONS = [
+    "Вспомни момент, когда ты чувствовал(а) себя по-настоящему счастливым(ой). Где ты был(а)? Кто был рядом?",
+    "Что тебе нравится в себе? Назови хотя бы одну черту.",
+    "Какая маленькая радость доступна тебе прямо сейчас? Например, чашка чая, любимая песня или тёплый плед.",
+    "Кому ты мог(ла) бы позвонить или написать прямо сейчас, чтобы стало чуть легче?",
+    "Что бы ты сказал(а) другу, который оказался в такой же ситуации?",
+    "Какое твоё самое яркое воспоминание за последний год?",
+    "Что заставило тебя улыбнуться сегодня или вчера?",
+    "Есть ли человек, который будет скучать по тебе? Кто это?",
+    "Какие мечты или цели у тебя были раньше? Может, что-то ещё живо?",
+    "Что помогает тебе успокоиться, когда тяжело? Музыка, прогулка, дыхание?",
+    "Вспомни, как ты справлялся(ась) с трудностями раньше. Что тебе помогло?",
+    "Что в этом мире кажется тебе красивым или интересным?",
+    "Если бы у тебя была возможность изменить одну вещь в своей жизни, что бы это было?",
+    "Что ты любишь делать, когда никто не торопит?",
+    "Представь, что прошло 5 лет. Каким ты видишь себя? Что изменилось?"
+  ];
+
+  const RECOMMENDATIONS = [
+    "Сделай глубокий вдох и медленный выдох. Ты в безопасности прямо сейчас.",
+    "Позвони на телефон доверия — там выслушают без осуждения. 8-800-2000-122 (Россия, круглосуточно).",
+    "Напиши список из трёх вещей, которые тебе нравятся в этом мире.",
+    "Вспомни, что ты уже переживал(а) трудные времена и справлялся(ась) с ними.",
+    "Позволь себе поплакать, если хочется — это нормально и помогает.",
+    "Выйди на улицу хотя бы на 10 минут, посмотри на небо, вдохни свежий воздух.",
+    "Свяжись с тем, кому доверяешь. Не обязательно говорить о проблеме — просто побудь рядом.",
+    "Напомни себе: это состояние временно. Оно не будет длиться вечно.",
+    "Ты не один(а), и ты важен(на) для этого мира. Твои чувства имеют значение.",
+    "Обратись к психологу или психиатру — это признак силы, а не слабости.",
+    "Сделай что-то приятное для тела: тёплый душ, чай, уютный плед.",
+    "Напиши письмо себе в будущее — поддерживающее и доброе.",
+    "Вспомни свои мечты и цели, даже самые маленькие. Они стоят того, чтобы попробовать.",
+    "Побудь с домашним животным, если оно есть, или посмотри на природу.",
+    "Позволь себе принять помощь. Ты заслуживаешь поддержки."
+  ];
+
+  // ─── Состояние ───────────────────────────────────────────────
+  let index = 0;
+  let revealed = false;
+
+  // ─── DOM-элементы ────────────────────────────────────────────
+  const screens = {
+    welcome: document.getElementById("welcome"),
+    question: document.getElementById("question-screen"),
+    final: document.getElementById("final"),
+  };
+  const progressFill = document.getElementById("progress-fill");
+  const progressCount = document.getElementById("progress-count");
+  const questionText = document.getElementById("question-text");
+  const supportCard = document.getElementById("support-card");
+  const supportText = document.getElementById("support-text");
+  const mainBtn = document.getElementById("main-btn");
+
+  // ─── Логика ──────────────────────────────────────────────────
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function start() {
+    index = 0;
+    revealed = false;
+    showScreen("question");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    revealed = false;
+
+    // Прогресс
+    const total = QUESTIONS.length;
+    progressFill.style.width = `${((index + 1) / total) * 100}%`;
+    progressCount.textContent = `${index + 1} / ${total}`;
+
+    // Вопрос
+    questionText.textContent = QUESTIONS[index];
+
+    // Скрываем поддержку до нажатия
+    supportCard.style.display = "none";
+    supportText.textContent = "";
+
+    // Кнопка
+    mainBtn.innerHTML = 'Я подумал(а) <span>✓</span>';
+    mainBtn.onclick = revealSupport;
+  }
+
+  function revealSupport() {
+    if (revealed) return;
+    revealed = true;
+
+    supportText.textContent = RECOMMENDATIONS[index];
+    supportCard.style.display = "block";
+
+    // Перерисовка анимации при повторном показе
+    supportCard.style.animation = "none";
+    void supportCard.offsetWidth;
+    supportCard.style.animation = "";
+
+    // Кнопка "Далее" или "Завершить"
+    if (index < QUESTIONS.length - 1) {
+      mainBtn.innerHTML = 'Далее <span>→</span>';
+      mainBtn.onclick = nextQuestion;
+    } else {
+      mainBtn.innerHTML = 'Завершить <span>✓</span>';
+      mainBtn.onclick = finish;
+    }
+
+    // Плавный скролл к блоку поддержки
+    setTimeout(() => {
+      supportCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 100);
+  }
+
+  function nextQuestion() {
+    index += 1;
+    renderQuestion();
+  }
+
+  function finish() {
+    showScreen("final");
+  }
+
+  function restart() {
+    index = 0;
+    revealed = false;
+    showScreen("welcome");
+  }
+
+  // ─── Управление с клавиатуры ────────────────────────────────
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      // Enter/Space активируют основную кнопку на активном экране
+      if (screens.question.classList.contains("active")) {
+        e.preventDefault();
+        mainBtn.click();
+      } else if (screens.welcome.classList.contains("active")) {
+        e.preventDefault();
+        start();
+      } else if (screens.final.classList.contains("active")) {
+        e.preventDefault();
+        restart();
+      }
+    }
+  });
+</script>
+</body>
+</html>
